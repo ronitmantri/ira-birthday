@@ -27,9 +27,9 @@
 }
 
 html, body {
+  margin: 0;
   width: 100%;
   height: 100%;
-  margin: 0;
   overflow: hidden;
 }
 
@@ -62,7 +62,7 @@ button {
 
 header {
   width: min(94%, 900px);
-  min-height: 34px;
+  min-height: clamp(29px, 5vh, 48px);
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -90,7 +90,7 @@ header {
   padding: 5px 10px;
 }
 
-/* SCREEN AREA */
+/* MAIN SCREEN AREA */
 
 main {
   width: 100%;
@@ -111,7 +111,7 @@ main {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: clamp(4px, 1.2vh, 12px);
+  gap: clamp(5px, 1.3vh, 13px);
   overflow: hidden;
   animation: appear .25s ease;
 }
@@ -177,7 +177,7 @@ h2 {
 
 .primary, .secondary {
   flex-shrink: 0;
-  min-height: 38px;
+  min-height: 40px;
   border-radius: 13px;
   padding: 9px 19px;
   font-weight: 800;
@@ -211,44 +211,62 @@ h2 {
   filter: drop-shadow(0 8px 15px #ff79b944);
 }
 
-/* PHOTOS */
+/* PORTRAIT PHOTO GALLERY */
 
 .gallery {
   width: min(100%, 680px);
+  height: min(34vh, 250px);
+  min-height: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(6px, 1.5vw, 15px);
   flex-shrink: 1;
-  min-height: 0;
 }
 
 .photo {
   min-width: 0;
+  min-height: 0;
+  height: 100%;
   background: var(--panel);
   border: 2px solid #ffffff25;
-  padding: 4px;
-  border-radius: 13px;
+  padding: 5px;
+  border-radius: 15px;
   box-shadow: 0 6px 18px #0003;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.photo:nth-child(1) { transform: rotate(-2deg); }
-.photo:nth-child(2) { transform: rotate(2deg); }
-.photo:nth-child(3) { transform: rotate(-1deg); }
+.photo:nth-child(1) {
+  transform: rotate(-2deg);
+}
+
+.photo:nth-child(2) {
+  transform: rotate(2deg);
+}
+
+.photo:nth-child(3) {
+  transform: rotate(-1deg);
+}
 
 .photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 1;
-  object-fit: cover;
+  height: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  object-fit: contain;
   object-position: center;
-  border-radius: 8px;
+  background: #17132e;
+  border-radius: 9px;
 }
 
 .photo-label {
   color: var(--yellow);
   font-size: clamp(8px, 1.4vh, 11px);
   font-weight: 700;
-  padding: 4px 0 1px;
+  padding: 5px 0 1px;
+  flex-shrink: 0;
 }
 
 /* STAR GAME */
@@ -332,8 +350,12 @@ h2 {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-7px) rotate(3deg); }
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(3deg);
+  }
 }
 
 /* LETTER */
@@ -370,7 +392,7 @@ h2 {
 
 footer {
   width: 100%;
-  padding: 3px 6px max(3px, env(safe-area-inset-bottom));
+  padding: 3px 6px 4px;
   background: #17132e;
 }
 
@@ -429,6 +451,8 @@ footer {
   }
 }
 
+/* TOAST */
+
 #toast {
   position: fixed;
   z-index: 20;
@@ -451,11 +475,11 @@ footer {
   opacity: 1;
 }
 
-/* SHORT SCREENS: LANDSCAPE PHONES AND SMALL LAPTOP WINDOWS */
+/* SHORT SCREENS: LANDSCAPE PHONES */
 
 @media (max-height: 500px) {
   header {
-    min-height: 26px;
+    min-height: 25px;
   }
 
   .screen {
@@ -485,9 +509,13 @@ footer {
   }
 
   .primary, .secondary {
-    min-height: 30px;
-    padding: 6px 13px;
+    min-height: 29px;
+    padding: 5px 13px;
     font-size: 10px;
+  }
+
+  .gallery {
+    height: min(31vh, 145px);
   }
 
   .photo {
@@ -534,7 +562,7 @@ footer {
   }
 
   .nav button {
-    min-height: 29px;
+    min-height: 28px;
     font-size: 9px;
   }
 
@@ -548,7 +576,7 @@ footer {
 
 @media (max-height: 360px) {
   header {
-    min-height: 22px;
+    min-height: 20px;
   }
 
   .screen {
@@ -572,8 +600,12 @@ footer {
   }
 
   .primary, .secondary {
-    min-height: 26px;
+    min-height: 25px;
     padding: 4px 10px;
+  }
+
+  .gallery {
+    height: 24vh;
   }
 
   .gift {
@@ -591,11 +623,11 @@ footer {
   }
 
   .nav button {
-    min-height: 25px;
+    min-height: 24px;
   }
 }
 
-/* VERY NARROW PHONES */
+/* NARROW PHONES */
 
 @media (max-width: 360px) {
   .screen {
@@ -613,7 +645,7 @@ footer {
   }
 
   .photo {
-    padding: 2px;
+    padding: 3px;
   }
 
   .photo-label {
@@ -622,6 +654,31 @@ footer {
 
   .stars {
     gap: 2px;
+  }
+}
+
+/* LARGE IPADS AND DESKTOPS */
+
+@media (min-width: 700px) and (min-height: 600px) {
+  header {
+    min-height: 48px;
+  }
+
+  .screen {
+    gap: clamp(10px, 1.8vh, 18px);
+  }
+
+  .gallery {
+    height: min(35vh, 260px);
+  }
+
+  .primary {
+    padding: 13px 27px;
+  }
+
+  .nav button {
+    min-height: 40px;
+    font-size: 12px;
   }
 }
 
@@ -829,7 +886,10 @@ function playSound(frequency = 650) {
     const gain = audio.createGain();
 
     oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(frequency, audio.currentTime);
+    oscillator.frequency.setValueAtTime(
+      frequency,
+      audio.currentTime
+    );
 
     gain.gain.setValueAtTime(0.08, audio.currentTime);
     gain.gain.exponentialRampToValueAtTime(
@@ -972,3 +1032,4 @@ buildGame();
 </script>
 </body>
 </html>
+
