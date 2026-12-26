@@ -1,0 +1,974 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17132e">
+<title>Happy Birthday Ira! 🎂</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #17132e;
+  --panel: #241e43;
+  --pink: #ff79b9;
+  --yellow: #ffd76b;
+  --white: #fff9ff;
+  --muted: #c4b9dc;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 15% 15%, #49316d 0, transparent 40%),
+    radial-gradient(ellipse at 90% 85%, #46265c 0, transparent 40%),
+    var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button {
+  font: inherit;
+  touch-action: manipulation;
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* HEADER */
+
+header {
+  width: min(94%, 900px);
+  min-height: 34px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: clamp(15px, 2.5vw, 19px);
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--pink);
+}
+
+.header-tag {
+  color: var(--muted);
+  font-size: clamp(8px, 1.5vw, 10px);
+  letter-spacing: 1px;
+  border: 1px solid #ffffff25;
+  background: #ffffff10;
+  border-radius: 30px;
+  padding: 5px 10px;
+}
+
+/* SCREEN AREA */
+
+main {
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: stretch;
+}
+
+.screen {
+  display: none;
+  width: min(94%, 850px);
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(3px, 1vh, 10px) 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(4px, 1.2vh, 12px);
+  overflow: hidden;
+  animation: appear .25s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TEXT */
+
+.eyebrow {
+  color: var(--yellow);
+  font-size: clamp(8px, 1.5vh, 11px);
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(34px, 8vw, 72px);
+  line-height: .98;
+  letter-spacing: -2px;
+  flex-shrink: 0;
+}
+
+h1 .pink {
+  color: var(--pink);
+}
+
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(20px, 4vw, 35px);
+  line-height: 1.08;
+  flex-shrink: 0;
+}
+
+.description {
+  color: var(--muted);
+  font-size: clamp(11px, 1.9vh, 15px);
+  line-height: 1.4;
+  max-width: 440px;
+  flex-shrink: 0;
+}
+
+/* BUTTONS */
+
+.primary, .secondary {
+  flex-shrink: 0;
+  min-height: 38px;
+  border-radius: 13px;
+  padding: 9px 19px;
+  font-weight: 800;
+  font-size: clamp(11px, 1.8vh, 14px);
+  cursor: pointer;
+}
+
+.primary {
+  border: 0;
+  background: linear-gradient(135deg, var(--pink), #ff9c91);
+  color: #35142d;
+  box-shadow: 0 5px 18px #ff79b933;
+}
+
+.primary:active, .secondary:active {
+  transform: scale(.96);
+}
+
+.secondary {
+  background: #ffffff12;
+  color: var(--white);
+  border: 1px solid #ffffff30;
+}
+
+/* HOME */
+
+.hero-emoji {
+  font-size: clamp(38px, 9vh, 85px);
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 15px #ff79b944);
+}
+
+/* PHOTOS */
+
+.gallery {
+  width: min(100%, 680px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.5vw, 15px);
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.photo {
+  min-width: 0;
+  background: var(--panel);
+  border: 2px solid #ffffff25;
+  padding: 4px;
+  border-radius: 13px;
+  box-shadow: 0 6px 18px #0003;
+}
+
+.photo:nth-child(1) { transform: rotate(-2deg); }
+.photo:nth-child(2) { transform: rotate(2deg); }
+.photo:nth-child(3) { transform: rotate(-1deg); }
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+}
+
+.photo-label {
+  color: var(--yellow);
+  font-size: clamp(8px, 1.4vh, 11px);
+  font-weight: 700;
+  padding: 4px 0 1px;
+}
+
+/* STAR GAME */
+
+.game-card {
+  width: min(100%, 590px);
+  flex-shrink: 1;
+  min-height: 0;
+  background: #ffffff0c;
+  border: 1px solid #ffffff20;
+  border-radius: 16px;
+  padding: clamp(7px, 1.5vh, 14px);
+}
+
+.game-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: clamp(9px, 1.5vh, 12px);
+  margin-bottom: 6px;
+}
+
+.progress {
+  height: 6px;
+  background: #ffffff20;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--yellow));
+  transition: width .2s;
+}
+
+.stars {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(3px, .8vw, 7px);
+}
+
+.star {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff25;
+  background: #ffffff10;
+  border-radius: 8px;
+  font-size: clamp(12px, 2.8vh, 24px);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.star.collected {
+  background: #ffd76b25;
+  border-color: var(--yellow);
+  transform: scale(.92);
+}
+
+.star:disabled {
+  cursor: default;
+}
+
+/* GIFT */
+
+.gift {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font-size: clamp(48px, 12vh, 110px);
+  line-height: 1;
+  animation: float 2s ease-in-out infinite;
+  filter: drop-shadow(0 8px 14px #ff79b955);
+  flex-shrink: 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+
+/* LETTER */
+
+.letter {
+  width: min(100%, 470px);
+  background: #fff6e9;
+  color: #46304c;
+  padding: clamp(10px, 2.2vh, 22px);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px #0003;
+  transform: rotate(-.5deg);
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.letter h2 {
+  color: #b84f88;
+  font-size: clamp(19px, 3.5vh, 29px);
+}
+
+.letter p {
+  font-size: clamp(10px, 1.7vh, 14px);
+  line-height: 1.4;
+  margin-top: clamp(4px, .9vh, 9px);
+}
+
+.letter .signature {
+  color: #b84f88;
+  font-weight: 800;
+}
+
+/* FOOTER */
+
+footer {
+  width: 100%;
+  padding: 3px 6px max(3px, env(safe-area-inset-bottom));
+  background: #17132e;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: clamp(3px, 1vw, 9px);
+  width: min(100%, 650px);
+  margin: 0 auto;
+}
+
+.nav button {
+  flex: 1;
+  min-width: 0;
+  max-width: 125px;
+  min-height: 35px;
+  padding: 5px 2px;
+  border: 1px solid #ffffff20;
+  border-radius: 10px;
+  background: #ffffff10;
+  color: var(--muted);
+  font-size: clamp(9px, 1.6vw, 12px);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav button.active {
+  color: #35142d;
+  background: var(--pink);
+  border-color: var(--pink);
+}
+
+.credit {
+  text-align: center;
+  color: #a99cbe;
+  font-size: 8px;
+  padding-top: 4px;
+  line-height: 1.2;
+}
+
+/* CONFETTI */
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+#toast {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(65px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: #fff6e9;
+  color: #46304c;
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  white-space: nowrap;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+/* SHORT SCREENS: LANDSCAPE PHONES AND SMALL LAPTOP WINDOWS */
+
+@media (max-height: 500px) {
+  header {
+    min-height: 26px;
+  }
+
+  .screen {
+    gap: 3px;
+    padding: 2px 0;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+  }
+
+  .hero-emoji {
+    font-size: 32px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 7vh, 42px);
+  }
+
+  h2 {
+    font-size: clamp(17px, 4vh, 23px);
+  }
+
+  .description {
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .primary, .secondary {
+    min-height: 30px;
+    padding: 6px 13px;
+    font-size: 10px;
+  }
+
+  .photo {
+    padding: 3px;
+  }
+
+  .photo-label {
+    padding: 2px 0 0;
+  }
+
+  .game-card {
+    padding: 5px;
+  }
+
+  .progress {
+    margin-bottom: 5px;
+  }
+
+  .stars {
+    gap: 3px;
+  }
+
+  .star {
+    font-size: 15px;
+    border-radius: 5px;
+  }
+
+  .gift {
+    font-size: 42px;
+  }
+
+  .letter {
+    padding: 6px 12px;
+  }
+
+  .letter h2 {
+    font-size: 17px;
+  }
+
+  .letter p {
+    font-size: 10px;
+    line-height: 1.25;
+    margin-top: 3px;
+  }
+
+  .nav button {
+    min-height: 29px;
+    font-size: 9px;
+  }
+
+  .credit {
+    font-size: 7px;
+    padding-top: 2px;
+  }
+}
+
+/* VERY SHORT SCREENS */
+
+@media (max-height: 360px) {
+  header {
+    min-height: 22px;
+  }
+
+  .screen {
+    gap: 2px;
+  }
+
+  .hero-emoji {
+    font-size: 25px;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+
+  .description {
+    font-size: 9px;
+  }
+
+  .primary, .secondary {
+    min-height: 26px;
+    padding: 4px 10px;
+  }
+
+  .gift {
+    font-size: 34px;
+  }
+
+  .letter p {
+    font-size: 9px;
+    line-height: 1.15;
+    margin-top: 2px;
+  }
+
+  .star {
+    font-size: 12px;
+  }
+
+  .nav button {
+    min-height: 25px;
+  }
+}
+
+/* VERY NARROW PHONES */
+
+@media (max-width: 360px) {
+  .screen {
+    width: 96%;
+  }
+
+  .nav {
+    gap: 2px;
+  }
+
+  .nav button {
+    font-size: 8px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .photo {
+    padding: 2px;
+  }
+
+  .photo-label {
+    font-size: 8px;
+  }
+
+  .stars {
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="app">
+
+<header>
+  <div class="logo">IRA<span>.</span></div>
+  <div class="header-tag">🎂 BIRTHDAY EDITION</div>
+</header>
+
+<main>
+
+  <!-- HOME -->
+  <section class="screen active" id="screen-0">
+    <div class="eyebrow">A special day for a special person</div>
+    <div class="hero-emoji">🎉🎂🎈</div>
+    <h1>Happy Birthday<br><span class="pink">Ira!</span></h1>
+    <p class="description">
+      Today is YOUR day! Get ready for a birthday adventure
+      filled with photos, games and surprises.
+    </p>
+    <button class="primary" onclick="goTo(1)">
+      Let's celebrate! ✨
+    </button>
+  </section>
+
+  <!-- PHOTOS -->
+  <section class="screen" id="screen-1">
+    <div class="eyebrow">Chapter 01 · The memories</div>
+    <h2>Look who's the star! ⭐</h2>
+    <p class="description">
+      A little gallery dedicated to the birthday superstar.
+    </p>
+
+    <div class="gallery">
+      <div class="photo">
+        <img src="images/ira-1.jpeg" alt="Ira">
+        <div class="photo-label">✨ Superstar</div>
+      </div>
+
+      <div class="photo">
+        <img src="images/ira-2.jpeg" alt="Ira">
+        <div class="photo-label">💗 Smile!</div>
+      </div>
+
+      <div class="photo">
+        <img src="images/ira-3.jpeg" alt="Ira">
+        <div class="photo-label">🌈 Awesome</div>
+      </div>
+    </div>
+
+    <button class="primary" onclick="goTo(2)">
+      Next: Play a game! 🎮
+    </button>
+  </section>
+
+  <!-- GAME -->
+  <section class="screen" id="screen-2">
+    <div class="eyebrow">Chapter 02 · Mini game</div>
+    <h2>Collect 20 stars! ⭐</h2>
+    <p class="description">
+      Tap every star to collect it. Can you get them all?
+    </p>
+
+    <div class="game-card">
+      <div class="game-top">
+        <span>⭐ Star collection</span>
+        <span id="score">0 / 20</span>
+      </div>
+
+      <div class="progress">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+
+      <div class="stars" id="stars"></div>
+    </div>
+
+    <p class="description" id="game-message">
+      You've got this, Ira!
+    </p>
+
+    <button class="secondary" onclick="resetGame()">
+      ↻ Restart game
+    </button>
+
+    <button class="primary" onclick="goTo(3)">
+      Next: Your surprise! 🎁
+    </button>
+  </section>
+
+  <!-- GIFT -->
+  <section class="screen" id="screen-3">
+    <div class="eyebrow">Chapter 03 · A surprise</div>
+    <h2>A gift for you! 🎁</h2>
+    <p class="description">
+      Tap the present to open your birthday surprise!
+    </p>
+
+    <button class="gift" id="gift" onclick="openGift()" aria-label="Open birthday gift">
+      🎁
+    </button>
+
+    <h2 id="gift-title" style="color:var(--yellow)">
+      What's inside?
+    </h2>
+
+    <p class="description" id="gift-message">
+      A little birthday magic is waiting...
+    </p>
+
+    <button class="primary" onclick="goTo(4)">
+      Next: A birthday note! 💌
+    </button>
+  </section>
+
+  <!-- LETTER -->
+  <section class="screen" id="screen-4">
+    <div class="eyebrow">The final chapter · A birthday note</div>
+
+    <div class="letter">
+      <h2>Dear Ira, 💗</h2>
+
+      <p>
+        Happy 6th Birthday! I hope your day is full of happiness,
+        laughter, fun and lots of amazing surprises.
+      </p>
+
+      <p>
+        Keep being your wonderful, curious and awesome self.
+        Never stop smiling, exploring and having fun!
+      </p>
+
+      <p>
+        Wishing you the most magical year ever. You deserve it!
+      </p>
+
+      <p class="signature">
+        With lots of love,<br>
+        Ronit 🌟
+      </p>
+    </div>
+
+    <button class="primary" onclick="replay()">
+      Celebrate again! 🎉
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  <nav class="nav" aria-label="Birthday sections">
+    <button class="active" onclick="goTo(0)">🏠 Home</button>
+    <button onclick="goTo(1)">📸 Photos</button>
+    <button onclick="goTo(2)">⭐ Game</button>
+    <button onclick="goTo(3)">🎁 Gift</button>
+    <button onclick="goTo(4)">💌 Note</button>
+  </nav>
+
+  <div class="credit">
+    Made with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages
+  </div>
+</footer>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+let collected = 0;
+let giftOpened = false;
+let toastTimer;
+
+const screens = [...document.querySelectorAll('.screen')];
+const navButtons = [...document.querySelectorAll('.nav button')];
+
+function goTo(index) {
+  if (index < 0 || index >= screens.length) return;
+
+  screens.forEach((screen, i) => {
+    screen.classList.toggle('active', i === index);
+  });
+
+  navButtons.forEach((button, i) => {
+    button.classList.toggle('active', i === index);
+  });
+}
+
+function playSound(frequency = 650) {
+  try {
+    const AudioContext =
+      window.AudioContext || window.webkitAudioContext;
+
+    const audio = new AudioContext();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(frequency, audio.currentTime);
+
+    gain.gain.setValueAtTime(0.08, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audio.currentTime + 0.18
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.18);
+
+    oscillator.onended = () => audio.close();
+  } catch (error) {
+    // Sound is optional.
+  }
+}
+
+function buildGame() {
+  const container = document.getElementById('stars');
+  container.innerHTML = '';
+
+  for (let i = 0; i < 20; i++) {
+    const button = document.createElement('button');
+
+    button.className = 'star';
+    button.textContent = '☆';
+    button.setAttribute('aria-label', `Collect star ${i + 1}`);
+
+    button.addEventListener('click', () => {
+      if (button.disabled) return;
+
+      button.disabled = true;
+      button.textContent = '⭐';
+      button.classList.add('collected');
+
+      collected++;
+
+      document.getElementById('score').textContent =
+        `${collected} / 20`;
+
+      document.getElementById('progress').style.width =
+        `${collected * 5}%`;
+
+      playSound(500 + collected * 30);
+
+      if (collected === 20) {
+        document.getElementById('game-message').textContent =
+          'YOU DID IT! All 20 stars collected! 🎉';
+
+        celebrate();
+        showToast('🌟 Star champion! 🌟');
+      } else {
+        const remaining = 20 - collected;
+
+        document.getElementById('game-message').textContent =
+          `${remaining} more ${remaining === 1 ? 'star' : 'stars'} to go!`;
+      }
+    });
+
+    container.appendChild(button);
+  }
+}
+
+function resetGame() {
+  collected = 0;
+
+  document.getElementById('score').textContent = '0 / 20';
+  document.getElementById('progress').style.width = '0%';
+  document.getElementById('game-message').textContent =
+    "You've got this, Ira!";
+
+  buildGame();
+}
+
+function openGift() {
+  if (giftOpened) return;
+
+  giftOpened = true;
+
+  document.getElementById('gift').textContent = '🎉';
+  document.getElementById('gift-title').textContent = 'SURPRISE!!!';
+
+  document.getElementById('gift-message').textContent =
+    'Your gift is a whole year of fun, adventures, laughter and wonderful memories! Happy Birthday, Ira! 💖';
+
+  playSound(900);
+  celebrate();
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+
+  toast.textContent = message;
+  toast.classList.add('show');
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 1800);
+}
+
+function celebrate() {
+  const symbols = ['🎉', '✨', '⭐', '💗', '🎈', '🌸'];
+
+  for (let i = 0; i < 45; i++) {
+    const piece = document.createElement('div');
+
+    piece.className = 'confetti';
+    piece.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.fontSize = (12 + Math.random() * 18) + 'px';
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.animationDelay = Math.random() * 0.7 + 's';
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 5000);
+  }
+}
+
+function replay() {
+  resetGame();
+
+  giftOpened = false;
+
+  document.getElementById('gift').textContent = '🎁';
+  document.getElementById('gift-title').textContent = "What's inside?";
+  document.getElementById('gift-message').textContent =
+    'A little birthday magic is waiting...';
+
+  goTo(0);
+}
+
+buildGame();
+</script>
+</body>
+</html>
